@@ -99,7 +99,9 @@ export interface Title {
 
 export interface Episode {
   id: string;
-  seasonNumber: number;
+  // API sometimes returns a numeric seasonNumber or a string 'season' (e.g., "1" or "unknown").
+  seasonNumber?: number;
+  season?: string;
   episodeNumber: number;
   primaryTitle: string;
   originalTitle?: string;
@@ -111,7 +113,9 @@ export interface Episode {
 }
 
 export interface Season {
-  seasonNumber: number;
+  // Some responses return `season` as a string (e.g., "1", "unknown"). Keep both for safety.
+  seasonNumber?: number;
+  season?: string;
   episodeCount?: number;
   episodes?: Episode[];
 }
@@ -234,21 +238,23 @@ export interface ListVideosResponse {
 }
 
 export interface SearchTitlesResponse {
-  results: Title[];
-  totalCount: number;
-  query: string;
+  titles: Title[];
+  totalCount?: number;
+  query?: string;
 }
 
 export interface GetNameResponse extends Name {}
 
 export interface ListNameFilmographyResponse {
-  filmography: {
+  credits: {
     title: Title;
     category?: string;
     characters?: string[];
     jobs?: string[];
+    episodeCount?: number;
   }[];
   totalCount: number;
+  nextPageToken?: string;
 }
 
 export interface ListNameImagesResponse {

@@ -6,7 +6,12 @@ export const fetchActorById = async (id: string): Promise<GetNameResponse> => {
 };
 
 export const fetchActorFilmography = async (id: string) => {
-  return imdbEndpoints.getNameFilmography(id);
+  const response = await imdbEndpoints.getNameFilmography(id);
+  // API returns 'credits' but we map to 'filmography' for consistency
+  return {
+    filmography: response.credits || [],
+    totalCount: response.totalCount || 0,
+  };
 };
 
 export default { fetchActorById, fetchActorFilmography };

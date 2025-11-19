@@ -20,7 +20,7 @@ const MovieCardComponent: React.FC<Props> = ({ title, width = 140, onPress }) =>
   const theme = useTheme();
   const navigation = useNavigation<any>();
   const checkScale = useSharedValue(1);
-  const checkStyle = useAnimatedStyle(() => ({ transform: [{ scale: withSpring(checkScale.value) }] }));
+  const checkStyle = useAnimatedStyle(() => ({ transform: [{ scale: withSpring(checkScale.value, { damping: 12, stiffness: 500, mass: 0.9 }) }] }));
 
   const toggleWatchlist = useWatchlistStore((s) => s.toggleWatchlist);
   const isInWatchlist = useWatchlistStore((s) => s.isInWatchlist);

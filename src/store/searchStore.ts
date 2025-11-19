@@ -19,7 +19,7 @@ export const useSearchStore = create<SearchState>()(
       clearHistory: () => set({ history: [] }),
     }),
     {
-      name: 'move-plex-search-history',
+      name: 'movie-plex-search-history',
       storage: createJSONStorage(() => AsyncStorage),
     }
   )

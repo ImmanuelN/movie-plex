@@ -16,7 +16,7 @@ export const useSettingsStore = create<SettingsState>()(
       toggleDarkMode: () => set((s) => ({ darkMode: !s.darkMode })),
       clearCache: () => imdbClient.clearCache(),
     }),
-    { name: 'move-plex-settings', storage: createJSONStorage(() => AsyncStorage) }
+    { name: 'movie-plex-settings', storage: createJSONStorage(() => AsyncStorage) }
   )
 );
 

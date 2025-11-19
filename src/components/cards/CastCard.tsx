@@ -5,13 +5,13 @@ import { Credit } from '@/api/types';
 import { useTheme } from '@/theme';
 import { useNavigation } from '@react-navigation/native';
 
-export const CastCard: React.FC<{ credit: Credit; width?: number }> = ({ credit, width = 100 }) => {
+const CastCardComponent: React.FC<{ credit: Credit; width?: number }> = ({ credit, width = 100 }) => {
   const theme = useTheme();
-  const navigation = useNavigation();
+  const navigation = useNavigation<any>();
 
   return (
     <TouchableOpacity
-      onPress={() => navigation.navigate('Home' as any, { screen: 'Actor', params: { nameId: credit.name.id } } as any)}
+      onPress={() => navigation.navigate('Actor' as any, { nameId: credit.name.id } as any)}
       style={{ width, marginRight: 12 }}
     >
       <Image source={{ uri: credit.name.primaryImage?.url }} style={{ width, height: 140, borderRadius: 8 }} contentFit="cover" />
@@ -24,5 +24,10 @@ export const CastCard: React.FC<{ credit: Credit; width?: number }> = ({ credit,
     </TouchableOpacity>
   );
 };
+
+// Memoize to prevent unnecessary re-renders in lists
+export const CastCard = React.memo(CastCardComponent, (prev, next) => 
+  prev.credit.name.id === next.credit.name.id && prev.width === next.width
+);
 
 export default CastCard;

@@ -11,6 +11,8 @@ import { WatchlistScreen } from '@/features/watchlist/screens/WatchlistScreen';
 import { SettingsScreen } from '@/features/settings/screens/SettingsScreen';
 import { ActorScreen } from '@/features/actors/screens/ActorScreen';
 import { RecentScreen } from '@/features/recent/screens/RecentScreen';
+import { CategoriesScreen } from '@/features/categories/screens/CategoriesScreen';
+import { RandomScreen } from '@/features/random/screens/RandomScreen';
 import { useTheme } from '@/theme';
 
 const Tab = createBottomTabNavigator();
@@ -50,10 +52,12 @@ export const BottomTabs: React.FC = () => {
               return <Ionicons name="home" color={color} size={size} />;
             case 'Search':
               return <Ionicons name="search" color={color} size={size} />;
+            case 'Categories':
+              return <Ionicons name="grid" color={color} size={size} />;
+            case 'Random':
+              return <Ionicons name="shuffle" color={color} size={size} />;
             case 'Watchlist':
               return <Ionicons name="bookmark" color={color} size={size} />;
-            case 'Settings':
-              return <Ionicons name="settings" color={color} size={size} />;
             default:
               return null;
           }
@@ -62,8 +66,9 @@ export const BottomTabs: React.FC = () => {
     >
       <Tab.Screen name="Home" component={HomeStackNavigator} options={{ title: 'Home' }} />
       <Tab.Screen name="Search" component={SearchScreen} options={{ title: 'Search' }} />
+      <Tab.Screen name="Categories" component={CategoriesScreen} options={{ title: 'Categories' }} />
+      <Tab.Screen name="Random" component={RandomScreen} options={{ title: 'Random' }} />
       <Tab.Screen name="Watchlist" component={WatchlistScreen} options={{ title: 'Watchlist' }} />
-      <Tab.Screen name="Settings" component={SettingsScreen} options={{ title: 'Settings' }} />
     </Tab.Navigator>
   );
 };

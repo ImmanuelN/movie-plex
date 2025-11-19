@@ -39,7 +39,7 @@ export const HeroSlider: React.FC<Props> = ({ items, minCount = 5 }) => {
       const next = (selectedIndex + 1) % data.length || 0;
       setSelectedIndex(next);
       if (flatRef.current) flatRef.current.scrollToIndex({ index: next, animated: true });
-      progress.value = withTiming(next, { duration: 450 });
+      progress.value = withTiming(next, { duration: 320 });
     }, 4000);
     return () => clearInterval(id);
   }, [selectedIndex, data.length, progress]);

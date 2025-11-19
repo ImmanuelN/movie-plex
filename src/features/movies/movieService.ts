@@ -31,8 +31,8 @@ export const fetchNewReleases = async (): Promise<ListTitlesResponse> => {
   return imdbEndpoints.getNewReleases();
 };
 
-export const fetchTitlesByGenre = async (genre: string): Promise<ListTitlesResponse> => {
-  return imdbEndpoints.getTitlesByGenre(genre);
+export const fetchTitlesByGenre = async (genre: string, type?: 'movie' | 'tvSeries'): Promise<ListTitlesResponse> => {
+  return imdbEndpoints.getTitlesByGenre(genre, type);
 };
 
 export const getTitleById = async (id: string): Promise<Title> => {

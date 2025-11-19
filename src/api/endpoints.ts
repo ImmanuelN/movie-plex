@@ -116,7 +116,7 @@ class IMDBEndpoints {
   ): Promise<ListEpisodesResponse> {
     return imdbClient.get<ListEpisodesResponse>(
       `/titles/${titleId}/episodes`,
-      seasonNumber ? { seasonNumber } : undefined
+      seasonNumber ? { seasonNumber, season: String(seasonNumber) } : undefined
     );
   }
 
@@ -125,7 +125,7 @@ class IMDBEndpoints {
   }
 
   async getTitleVideos(titleId: string): Promise<ListVideosResponse> {
-    return imdbClient.get<ListVideosResponse>(`/titles/${titleId}/videos`);
+    return imdbClient.get<ListVideosResponse>(`/titles/${titleId}/videos`, { pageSize: 50 });
   }
 
   async getTitleBoxOffice(titleId: string): Promise<BoxOffice> {

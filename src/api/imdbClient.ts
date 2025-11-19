@@ -135,6 +135,7 @@ class IMDBClient {
     let lastError: any;
     for (let i = 0; i < MAX_RETRIES; i++) {
       try {
+        // Debugging logs removed
         const response = await this.client.get<T>(url, {
           ...config,
           params,

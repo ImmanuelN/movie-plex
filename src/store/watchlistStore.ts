@@ -43,7 +43,7 @@ export const useWatchlistStore = create<WatchlistState>()(
       clearWatchlist: () => set({ watchlist: [] }),
     }),
     {
-      name: 'move-plex-watchlist',
+      name: 'movie-plex-watchlist',
       storage: createJSONStorage(() => AsyncStorage),
     }
   )

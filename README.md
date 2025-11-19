@@ -1,6 +1,6 @@
-# MOVE-PLEX
+# MOVIE-PLEX
 
-Move-Plex is a modern Expo + React Native application for movie and TV discovery. It uses the IMDBdb API for data and offers a cinematic UI with fast animations and local persistence.
+Movie-Plex is a modern Expo + React Native application for movie and TV discovery. It uses the IMDBdb API for data and offers a cinematic UI with fast animations and local persistence.
 
 This repo includes a modular architecture with a feature-based layout, a typed API client, a Zustand store for watchlist, and sample screens for Home, Search, and Movie Details.
 
