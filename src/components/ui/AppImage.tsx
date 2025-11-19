@@ -1,0 +1,31 @@
+import React from 'react';
+import { View, ViewStyle, ImageStyle } from 'react-native';
+import { Image as ExpoImage } from 'expo-image';
+import { useTheme } from '@/theme';
+
+type Props = {
+  uri?: string;
+  style?: ImageStyle | ViewStyle;
+  alt?: string;
+};
+
+export const AppImage: React.FC<Props> = ({ uri, style, alt }) => {
+  const theme = useTheme();
+
+  if (!uri) {
+    return <View style={[{ backgroundColor: theme.colors.card }, style]} />;
+  }
+
+  // Expo Image handles caching and is optimized
+  return (
+    <ExpoImage
+      source={{ uri }}
+      style={style as any}
+      contentFit="cover"
+      transition={200}
+      accessibilityLabel={alt}
+    />
+  );
+};
+
+export default AppImage;
