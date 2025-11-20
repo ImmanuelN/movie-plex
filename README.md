@@ -1,5 +1,9 @@
 # MOVIE-PLEX
 
+> For a full, resourceful, and detailed README, please see `docs/README_FULL.md`.
+
+This project is also summarized below for quick reference.
+
 Movie-Plex is a modern Expo + React Native application for movie and TV discovery. It uses the IMDBdb API for data and offers a cinematic UI with fast animations and local persistence.
 
 This repo includes a modular architecture with a feature-based layout, a typed API client, a Zustand store for watchlist, and sample screens for Home, Search, and Movie Details.
@@ -45,4 +49,9 @@ pnpm test
 ```
 
 Notes: This project uses Expo SDK and modern tooling. For details on the API wrapper, refer to `src/api`. For design tokens and theme, see `src/theme`.
+## Build & Publish Android
+
+For Android, this project uses EAS (Expo Application Services) for builds. See `/docs/build-and-publish-android.md` for a complete, step-by-step guide on using `eas build` to generate APK or AAB artifacts and how to upload them to Google Play.
+
+If you prefer local/native builds, the docs also include steps to use Android Studio and `expo prebuild`.
 # movie-plex

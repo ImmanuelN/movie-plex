@@ -12,7 +12,9 @@
       "resizeMode": "contain",
       "backgroundColor": "#000000"
     },
-    "assetBundlePatterns": ["**/*"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.movieplex.app"
@@ -22,7 +24,8 @@
         "foregroundImage": "./src/assets/icon.png",
         "backgroundColor": "#000000"
       },
-      "package": "com.movieplex.app"
+      "package": "com.movieplex.app",
+      "versionCode": 1
     },
     "web": {
       "favicon": "./src/assets/favicon.png"
@@ -33,6 +36,12 @@
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "a9cc4523-0752-4ee3-9960-31d04acd0cb3"
+      }
     }
   }
 }
