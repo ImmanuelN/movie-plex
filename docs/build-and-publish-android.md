@@ -105,6 +105,10 @@ This route gives full native control but requires local native toolchains.
 
 ## Other notes
 
+- Troubleshooting npm peer dependency errors: If your EAS build shows `npm ci --include=dev exited with non-zero code: 1` with messages about peer dependency mismatches (e.g., `react-test-renderer` vs `react`), you have two options:
+  - Update your project's `react`/`react-dom` and test library versions so they align with the peer requirements. This is the most robust approach.
+  - Allow legacy peer dependencies for the EAS build by setting `NPM_CONFIG_LEGACY_PEER_DEPS=true` in `eas.json` (note: we added this environment variable to the `apk` and `production` profiles in this repository). This tells npm to skip strict peer dependency enforcement during the build.
+
 - **Increment `android.versionCode`** each time you create an update; Play requires a higher `versionCode` for updates.
 - **AAB recommended**: For Google Play, prefer AAB (`app-bundle`) to support modern signing and distribution. EAS produces an AAB in the `production` profile.
 - **Version management**: Update `expo.version` for the human-readable version and `android.versionCode` for Play Store uploads.
