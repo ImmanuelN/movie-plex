@@ -1,6 +1,7 @@
 # MOVIE-PLEX
 
 > For a full, resourceful, and detailed README, please see `docs/README_FULL.md`.
+> For a presentation of what the application looks like, please see docs folder, there are 19 screenshots.
 
 This project is also summarized below for quick reference.
 
